@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 const calendarReminder =
   "data:text/calendar;charset=utf-8," +
   encodeURIComponent(`BEGIN:VCALENDAR
