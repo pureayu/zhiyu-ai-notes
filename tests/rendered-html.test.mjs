@@ -23,7 +23,7 @@ async function render() {
   );
 }
 
-test("server-renders the finished AI learning blog", async () => {
+test("server-renders the categorized AI learning blog", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -34,7 +34,11 @@ test("server-renders the finished AI learning blog", async () => {
   assert.match(html, /把复杂的 AI/);
   assert.match(html, /从零理解 Transformer/);
   assert.match(html, /Agent 为什么需要记忆/);
-  assert.match(html, /每两周，一封 AI 学习手记/);
+  assert.match(html, /文章目录/);
+  assert.match(html, /大模型基础/);
+  assert.match(html, /工程实践/);
+  assert.match(html, /论文笔记/);
+  assert.match(html, /每两周，回来读一篇/);
   assert.match(html, /<details[^>]*>/i);
   assert.match(html, /og\.png/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|react-loading-skeleton/i);
